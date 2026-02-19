@@ -1,8 +1,10 @@
 #include "board.h"
 #include "stm32h7xx_hal.h"
 #include <stdio.h>
+#include "uart_manage.h"
 
 extern UART_HandleTypeDef huart1;
+extern volatile uint8_t uart1_rx_byte;
 
 void install_heartbeat_led(void)
 {
@@ -51,7 +53,9 @@ void heartbeat_task(void)
   }
 }
 
+
 void board_init(void)
 {
  install_heartbeat_led();
+ (void)HAL_UART_Receive_IT(&huart1, &uart1_rx_byte, 1u);
 }
