@@ -159,7 +159,6 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    echo_process_loop(&echo_uart_manage);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -329,6 +328,7 @@ void default_thread(void *argument)
   /* Infinite loop */
   for(;;)
   {
+    echo_process_loop(&echo_uart_manage);
     osDelay(1);
   }
   /* USER CODE END 5 */
