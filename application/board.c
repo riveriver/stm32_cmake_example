@@ -1,5 +1,11 @@
 #include "board.h"
+#include "main.h"
 #include "stm32h7xx_hal.h"
+#include <stdio.h>
+#include <stdint.h>
+#include "uart_manage.h"
+
+extern UART_HandleTypeDef huart1;
 
 void install_heartbeat_led(void)
 {
@@ -19,11 +25,22 @@ void install_heartbeat_led(void)
   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 }
 
-void toggle_heartbeat_led(void){
+void heartbeat_task(void)
+{
   HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_9);
+
+  static uint32_t seq = 0;
+  char msg[96];
+
+  int len = snprintf(msg, sizeof(msg), "[%lu] Hello from H7 DMA UART\r\n", (unsigned long)seq++);
+  if (len > 0)
+  {
+    // uart_manage_dma_send(&echo_uart_manage, (uint8_t *)msg, (uint16_t)len);
+  }
 }
 
-void board_init(void)
+void board_config(void)
 {
  install_heartbeat_led();
+ echo_uart_init();
 }
